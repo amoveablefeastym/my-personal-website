@@ -2,23 +2,23 @@
 // '.' is transparent; every other character maps to a colour in PALETTE.
 
 export const PALETTE: Record<string, string> = {
-  k: '#2a2140', // outline ink
-  w: '#fffaf0', // paper white
-  c: '#f5ecd9', // cream
-  g: '#c9bfae', // light grey
-  G: '#8f8577', // grey
-  b: '#5aa9e6', // screen blue
-  B: '#3a7bc8', // deep blue
-  l: '#d9f0fb', // pale sky
-  s: '#5aa9e6', // bubble outline
-  m: '#78c99b', // mint
-  M: '#3f9e6c', // deep mint
-  r: '#e85d3f', // tomato
-  R: '#b83a26', // deep tomato
+  k: '#3e352c', // outline ink
+  w: '#f4ead3', // paper white
+  c: '#eee1c4', // cream
+  g: '#c3b797', // light grey
+  G: '#838383', // grey
+  b: '#9eb5c0', // screen blue
+  B: '#6d838e', // deep blue
+  l: '#dbcfb1', // pale sky
+  s: '#9eb5c0', // bubble outline
+  m: '#87a985', // mint
+  M: '#6f8b6e', // deep mint
+  r: '#c87e7e', // tomato
+  R: '#a05e5e', // deep tomato
   y: '#f5c04a', // butter
   o: '#f0a35b', // crust
   O: '#c4703a', // dark crust
-  p: '#b49cf0', // lilac
+  p: '#b089ab', // lilac
   f: '#f2c9a0', // skin
   n: '#6b4a3a', // coffee
 };

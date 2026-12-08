@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Sprite from '../components/Sprite.astro';
 import Globe from '../components/Globe.astro';
-import StorySoFar from '../components/StorySoFar.astro';
 import { getCollection } from 'astro:content';
 
 const projects = await getCollection('projects');
@@ -122,7 +121,7 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
 
         <!-- RPG dialogue box -->
         <div class="dialog relative mt-10 px-box p-5 pt-7 md:p-6 md:pt-8 anim-pop delay-4" data-dialog role="region" aria-label="About Yimin" tabindex="0">
-          <span class="absolute -top-4 left-4 px-3 py-0.5 bg-tomato text-[#fffaf0] border-[3px] border-ink font-label text-[0.75rem]">YIMIN</span>
+          <span class="absolute -top-4 left-4 px-3 py-0.5 bg-tomato text-[#f4ead3] border-[3px] border-ink font-label text-[0.75rem]">YIMIN</span>
           <div class="min-h-[7.5rem] md:min-h-[6rem] text-lg md:text-[1.2rem] leading-relaxed text-ink">
             {lines.map((line, i) => (
               <p data-line data-text={line} data-text-en={line} data-text-zh={linesZh[i]} class={`m-0 mb-3 last:mb-0 ${i === 0 ? 'active' : ''}`}>{line}</p>
@@ -143,102 +142,11 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-          <a class="px-btn !bg-tomato !text-[#fffaf0] hover:!bg-butter hover:!text-[#2a2140]" href="#story">▶ Start the story</a>
+          <a class="px-btn !bg-tomato !text-[#f4ead3] hover:!bg-butter hover:!text-[#3e352c]" href="/about">▶ About me</a>
           <a class="px-btn" href="https://github.com/amoveablefeastym" target="_blank" rel="noreferrer">GitHub</a>
           <a class="px-btn" href="https://www.linkedin.com/in/yimin-huang-nu" target="_blank" rel="noreferrer">LinkedIn</a>
           <a class="px-btn" href="mailto:h1683618346@gmail.com">Email</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <StorySoFar />
-
-  <!-- ── Character sheet ─────────────────────────────── -->
-  <section class="max-w-6xl mx-auto px-4 md:px-8 mt-24 md:mt-32" data-reveal>
-    <h2 class="!m-0 mb-6 font-label text-sm text-muted">// Character sheet</h2>
-    <div class="relative px-box grid md:grid-cols-[1fr_1.3fr]">
-      <button type="button" data-egg="cube" aria-label="A small black cube" title="…" class="absolute bottom-2 right-2 opacity-40 hover:opacity-100 hover:rotate-45 transition-[opacity,transform] duration-500">
-        <Sprite name="cube" scale={2} />
-      </button>
-      <dl class="m-0 p-6 md:p-8 border-b-[3px] md:border-b-0 md:border-r-[3px] border-ink grid gap-5">
-        <div>
-          <dt class="label mb-1">Class</dt>
-          <dd class="m-0 font-pixel text-2xl font-semibold">Storyteller · Researcher · Builder</dd>
-        </div>
-        <div class="p-4 -mx-1 border-[3px] border-ink bg-butter text-[#2a2140] shadow-[3px_3px_0_var(--shadow)]">
-          <dt class="font-label text-[0.68rem] mb-1">★ Main quest</dt>
-          <dd class="m-0">
-            <span class="block font-pixel text-2xl leading-tight">Understand people. Tell their stories.</span>
-            <span class="block mt-1 leading-snug">Every world on this site is a different way into the same question.</span>
-            <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-label text-[0.65rem]">
-              <a href="/writing" class="underline decoration-2 underline-offset-2 hover:text-tomato">I write them ▶</a>
-              <a href="/research" class="underline decoration-2 underline-offset-2 hover:text-tomato">I study them ▶</a>
-              <a href="/projects" class="underline decoration-2 underline-offset-2 hover:text-tomato">I build for them ▶</a>
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt class="label mb-1">Guild</dt>
-          <dd class="m-0 font-pixel text-2xl font-semibold">Northwestern University</dd>
-        </div>
-        <div>
-          <dt class="label mb-1">Home</dt>
-          <dd class="m-0 text-lg">China <span class="text-muted">·</span> Singapore <span class="text-muted">·</span> Evanston, IL</dd>
-        </div>
-        <div>
-          <dt class="label mb-1">Languages</dt>
-          <dd class="m-0 flex flex-wrap gap-2">
-            <span class="px-chip bg-sky">English</span>
-            <span class="px-chip bg-tomato !text-[#fffaf0] !font-sans !text-sm !py-0">中文 Mandarin</span>
-            <button type="button" data-egg="tetrad" title="Flip a flashcard" class="px-chip bg-card !font-sans !text-sm !py-0 shadow-[2px_2px_0_var(--shadow)] hover:-translate-y-0.5 transition-transform">Русский <span class="font-label text-[0.6rem] text-muted">(learning)</span></button>
-          </dd>
-        </div>
-        <div>
-          <dt class="label mb-1">Majors</dt>
-          <dd class="m-0 text-lg">Computer Science, Cognitive Science, Design</dd>
-        </div>
-        <div>
-          <dt class="label mb-2">Quests completed</dt>
-          <dd class="m-0 grid gap-2">
-            {worlds.slice(0, 3).map(w => (
-              <div class="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-3 font-label text-[0.72rem]">
-                <span>{w.label}</span>
-                <span class="h-4 border-2 border-ink bg-bg-2 relative overflow-hidden">
-                  <span class={`absolute inset-y-0 left-0 ${w.color} [background-image:repeating-linear-gradient(90deg,transparent_0_10px,rgba(42,33,64,.35)_10px_12px)]`} style={`width:${(w.count / maxCount) * 100}%`}></span>
-                </span>
-                <span class="text-right">{pad(w.count)}</span>
-              </div>
-            ))}
-          </dd>
-        </div>
-      </dl>
-      <div class="p-6 md:p-8">
-        <p class="label mb-3">Skills &amp; interests</p>
-        <ul class="list-none p-0 m-0 flex flex-wrap gap-2.5">
-          {skills.map((s, i) => (
-            <li>
-              <button
-                type="button"
-                data-skill={s}
-                data-hits={JSON.stringify(skillHits[s])}
-                data-note={({ Mandarin: 'Fluent. 我会说中文！Spin the globe for more.', Storytelling: 'The thread through everything here. Start with the Writing world, or the story so far at the top.', Screenwriting: 'A feature-length screenplay, Unwritten, and a stage play opening April 2027. See Writing.' } as Record<string, string>)[s]}
-                aria-controls="skill-panel"
-                class={`px-chip ${chipColors[i % chipColors.length]} shadow-[2px_2px_0_var(--shadow)] hover:-translate-y-0.5 active:translate-y-0.5 transition-transform aria-pressed:outline-[3px] aria-pressed:outline-dashed aria-pressed:outline-offset-2 aria-pressed:outline-ink`}
-              >{s}</button>
-            </li>
-          ))}
-        </ul>
-        <div id="skill-panel" class="mt-4 min-h-[3.25rem] px-3 py-2.5 border-[3px] border-dashed border-ink/40 text-sm text-ink-2" aria-live="polite">
-          <span class="font-label text-[0.65rem] text-muted">▲ click a skill to see where I’ve used it</span>
-        </div>
-        <p class="label mt-8 mb-3">Currently</p>
-        <ul class="list-none p-0 m-0 grid gap-2 text-ink-2">
-          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> <span>Writing a stage play, <a class="bio-link" href="/writing/if-theyll-never-hear-you">If They’ll Never Hear You</a>, opening April 2027</span></li>
-          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> <span>Making cozy little desktop apps like <a class="bio-link" href="/projects/half-baked">Half-Baked</a> and <a class="bio-link" href="/projects/bubblist">Bubblist</a>, and <a class="bio-link" href="/projects/demoday">DemoDay</a> to make their launch videos</span></li>
-          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> Researching how people learn with AI</li>
-          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> <span>Learning Russian with <a class="bio-link" href="/projects/tetrad">Тетрадь</a>, a flashcard app I built</span></li>
-        </ul>
       </div>
     </div>
   </section>
@@ -255,7 +163,7 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
           <div class={`${w.color} border-b-[3px] border-ink grid place-items-center h-36 md:h-44 relative`}>
             <span class="group-bob">{w.sprite === 'globe' ? <Globe scale={5} /> : <Sprite name={w.sprite} scale={5} />}</span>
             <kbd class="absolute top-2 left-2 font-label text-[0.65rem] px-1.5 bg-card text-ink border-2 border-ink">{w.key}</kbd>
-            <span class="absolute top-2 right-2 font-label text-[0.65rem] text-[#2a2140]">×{pad(w.count)}</span>
+            <span class="absolute top-2 right-2 font-label text-[0.65rem] text-[#3e352c]">×{pad(w.count)}</span>
           </div>
           <div class="p-4 flex-1 flex flex-col">
             <span class="font-pixel text-2xl font-semibold">{w.label}</span>
@@ -266,48 +174,7 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
       ))}
     </div>
   </section>
-
-  <!-- ── Bonus: arcade + quests ──────────────────────── -->
-  <section class="max-w-6xl mx-auto px-4 md:px-8 mt-8" data-reveal>
-    <div class="px-box grid md:grid-cols-[auto_1fr_auto] items-center gap-5 p-5 md:p-6 bg-[repeating-linear-gradient(135deg,var(--card)_0_14px,var(--bg-2)_14px_28px)]">
-      <span class="grid place-items-center w-20 h-20 bg-tomato border-[3px] border-ink anim-bob"><Sprite name="gamepad" scale={4} /></span>
-      <div>
-        <p class="m-0 font-label text-[0.65rem] text-tomato">★ Bonus stage · press 5</p>
-        <p class="m-0 font-pixel text-3xl leading-tight">The Arcade</p>
-        <p class="m-0 mt-1 text-ink-2">Bake half-formed ideas into golden bread, or pop Bubblist to-dos before they float away. Both games are based on apps I made. Earn XP, level up, and press <kbd class="font-label text-[0.7rem] px-1 border-2 border-ink">Q</kbd> to see your quests.</p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <a href="/arcade" class="px-btn !bg-tomato !text-[#fffaf0] hover:!bg-butter hover:!text-[#2a2140]">▶ Play</a>
-        <a href="#quests" class="px-btn">Quests</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Recently unlocked ───────────────────────────── -->
-  <section class="max-w-6xl mx-auto px-4 md:px-8 mt-24 md:mt-32">
-    <div class="flex items-end justify-between mb-6" data-reveal>
-      <h2 class="!m-0 font-label text-sm text-muted">// Recently unlocked</h2>
-      <a href="/projects" class="font-label text-[0.72rem] text-ink-2 hover:text-tomato">View all ▶</a>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {recent.map((item, i) => (
-        <a href={item.href} data-reveal style={`transition-delay:${i * 90}ms`} class="group px-box px-hover flex flex-col">
-          <div class="relative aspect-[4/3] border-b-[3px] border-ink overflow-hidden bg-bg-2">
-            {item.image && <img src={item.image} alt="" loading="lazy" class="w-full h-full object-cover" />}
-            {i === 0 && <span class="absolute top-3 left-3 px-chip bg-butter shadow-[2px_2px_0_var(--shadow)] anim-bob">NEW!</span>}
-          </div>
-          <div class="p-4">
-            <div class="flex justify-between font-label text-[0.68rem] text-muted mb-2">
-              <span class="text-tomato">{item.kind}</span>
-              <span>{item.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>
-            </div>
-            <h3 class="!m-0 font-pixel text-2xl">{item.title.split(': ')[0]}</h3>
-            <p class="mt-2 mb-0 text-ink-2 text-[0.95rem] line-clamp-2">{item.description}</p>
-          </div>
-        </a>
-      ))}
-    </div>
-  </section>
+</Layout>
 </Layout>
 
 <style>
@@ -381,27 +248,4 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
 
     show(0);
   }
-
-  // Skill chips: show where each skill shows up
-  const panel = document.getElementById('skill-panel');
-  const seen = new Set<string>();
-  const escHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-  document.querySelectorAll<HTMLButtonElement>('[data-skill]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-skill]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      const skill = btn.dataset.skill ?? '';
-      const hits = JSON.parse(btn.dataset.hits || '[]') as { title: string; href: string }[];
-      if (panel && btn.dataset.note) {
-        panel.innerHTML = `<span class="font-label text-[0.65rem] text-tomato mr-2">${escHtml(skill)} ▶</span> ${escHtml(btn.dataset.note)}`;
-      } else if (panel) {
-        panel.innerHTML = hits.length
-          ? `<span class="font-label text-[0.65rem] text-tomato mr-2">${escHtml(skill)} ▶ used in</span>` +
-            hits.map(h => `<a class="bio-link mr-3" href="${h.href}">${escHtml(h.title)}</a>`).join('')
-          : `<span class="font-label text-[0.65rem] text-tomato mr-2">${escHtml(skill)} ▶</span> Still leveling this one up. Ask me about it!`;
-      }
-      seen.add(skill);
-      if (seen.size >= 4) document.dispatchEvent(new CustomEvent('egg:skills'));
-    });
-  });
 </script>

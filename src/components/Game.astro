@@ -59,7 +59,7 @@ const data = { levels: LEVELS, xp: XP, quests: QUESTS };
     const hud = document.querySelector<HTMLElement>('[data-hud-open]:not([hidden])');
     const r = hud?.getBoundingClientRect();
     const el = document.createElement('span');
-    el.className = 'xp-float font-label text-[0.72rem] px-1.5 py-0.5 bg-mint text-[#2a2140] border-2 border-ink';
+    el.className = 'xp-float font-label text-[0.72rem] px-1.5 py-0.5 bg-mint text-[#3e352c] border-2 border-ink';
     el.textContent = `+${n} XP`;
     el.style.left = `${(r?.left ?? innerWidth - 120) + 4}px`;
     el.style.top = `${(r?.bottom ?? 60) + 6}px`;
@@ -121,16 +121,16 @@ const data = { levels: LEVELS, xp: XP, quests: QUESTS };
     const rows = DATA.quests.map(q => {
       const done = st.quests.includes(q.id);
       return `<li class="flex gap-3 py-2.5 border-b-2 border-dashed border-ink/20 last:border-0">
-        <span class="shrink-0 w-6 h-6 grid place-items-center border-[3px] border-ink ${done ? 'bg-mint text-[#2a2140]' : 'bg-bg-2'} font-label text-[0.7rem]">${done ? '✓' : ''}</span>
+        <span class="shrink-0 w-6 h-6 grid place-items-center border-[3px] border-ink ${done ? 'bg-mint text-[#3e352c]' : 'bg-bg-2'} font-label text-[0.7rem]">${done ? '✓' : ''}</span>
         <span class="min-w-0"><span class="block font-pixel text-lg leading-tight ${done ? 'line-through text-muted' : ''}">${esc(q.name)}</span>
         <span class="block text-sm text-ink-2">${esc(q.desc)}</span></span>
       </li>`;
     }).join('');
     S()?.openScene('Quest log · press Q', `
       <div class="grid grid-cols-3 gap-3 mb-5 text-center">
-        <div class="border-[3px] border-ink p-2 bg-lilac text-[#2a2140]"><span class="block font-label text-[0.6rem]">Level</span><span class="font-pixel text-2xl">${L.max ? 'MAX' : L.lv}</span></div>
-        <div class="border-[3px] border-ink p-2 bg-butter text-[#2a2140]"><span class="block font-label text-[0.6rem]">Coins</span><span class="font-pixel text-2xl">◎ ${st.coins}</span></div>
-        <div class="border-[3px] border-ink p-2 bg-sky text-[#2a2140]"><span class="block font-label text-[0.6rem]">Secrets</span><span class="font-pixel text-2xl">${secrets.length}/${S()?.total ?? 0}</span></div>
+        <div class="border-[3px] border-ink p-2 bg-lilac text-[#3e352c]"><span class="block font-label text-[0.6rem]">Level</span><span class="font-pixel text-2xl">${L.max ? 'MAX' : L.lv}</span></div>
+        <div class="border-[3px] border-ink p-2 bg-butter text-[#3e352c]"><span class="block font-label text-[0.6rem]">Coins</span><span class="font-pixel text-2xl">◎ ${st.coins}</span></div>
+        <div class="border-[3px] border-ink p-2 bg-sky text-[#3e352c]"><span class="block font-label text-[0.6rem]">Secrets</span><span class="font-pixel text-2xl">${secrets.length}/${S()?.total ?? 0}</span></div>
       </div>
       <div class="mb-1 flex justify-between font-label text-[0.62rem] text-muted"><span>${st.xp} XP</span><span>${L.max ? 'maxed out' : `${L.toNext} XP to LV ${L.lv + 1}`}</span></div>
       <div class="h-4 border-[3px] border-ink bg-bg-2 relative overflow-hidden mb-5"><span class="absolute inset-y-0 left-0 bg-mint" style="width:${L.pct}%"></span></div>

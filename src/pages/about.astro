@@ -1,0 +1,202 @@
+---
+import PageHeader from '../components/PageHeader.astro';
+import Layout from '../layouts/Layout.astro';
+import Sprite from '../components/Sprite.astro';
+import Globe from '../components/Globe.astro';
+import StorySoFar from '../components/StorySoFar.astro';
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('projects');
+const research = await getCollection('research');
+const writing  = await getCollection('writing');
+const funsies  = await getCollection('funsies');
+
+const recent = [
+  ...projects.map(p => ({ ...p.data, href: `/projects/${p.id}`, kind: 'Project' })),
+  ...research.map(r => ({ ...r.data, href: `/research/${r.id}`, kind: 'Research' })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 3);
+
+const worlds = [
+  { key: '1', label: 'Projects', href: '/projects', sprite: 'computer', color: 'bg-sky',    count: projects.length, note: 'Things I build for people.' },
+  { key: '2', label: 'Research', href: '/research', sprite: 'globe',    color: 'bg-lilac',  count: research.length, note: 'How people think, learn, and reflect.' },
+  { key: '3', label: 'Writing',  href: '/writing',  sprite: 'book',     color: 'bg-mint',   count: writing.length,  note: 'The stories people carry.' },
+  { key: '4', label: 'Funsies',  href: '/funsies',  sprite: 'bread',    color: 'bg-butter', count: funsies.length,  note: 'Me, being a person.' },
+];
+
+const skills = [
+  'Storytelling', 'Screenwriting', 'Cognitive Science', 'HCI',
+  'Cross-Cultural Research', 'User Research', 'Product Management', 'Product Strategy',
+  'React', 'Design Systems', 'Web Development', 'Qualitative Research',
+  'Prototyping', 'Machine Learning', 'Neuroscience', 'Data Visualization',
+  'AI Literacy', 'Health Tech', 'Mandarin', 'Russian',
+];
+const chipColors = ['bg-sky', 'bg-butter', 'bg-mint', 'bg-lilac', 'bg-tomato'];
+
+// Where does each skill actually show up? Search the case studies so the chips stay honest.
+const skillPatterns: Record<string, RegExp> = {
+  'Product Management': /project manag|product manag|product scope|feature set|roadmap|led a team/i,
+  'Product Strategy': /product strateg|go-to-market|revenue|business|market/i,
+  'User Research': /user research|interview|usability|survey|participants/i,
+  'React': /\breact\b/i,
+  'Design Systems': /design system/i,
+  'Cognitive Science': /cogniti|cognitive science|working memory/i,
+  'Web Development': /web app|website|full-?stack|frontend|front-end|next\.js|firebase/i,
+  'Qualitative Research': /interview|qualitative|user research|survey|usability/i,
+  'Prototyping': /prototyp|figma/i,
+  'Machine Learning': /machine learning|\bML\b|classifier|decod|neural network|LLM/i,
+  'HCI': /\bHCI\b|human-computer/i,
+  'Neuroscience': /neuro/i,
+  'Data Visualization': /visuali[sz]/i,
+  'AI Literacy': /AI literacy/i,
+  'Health Tech': /health|medical|clinical|biometric/i,
+  'Cross-Cultural Research': /cultur/i,
+  'Mandarin': /mandarin|chinese|中文/i,
+  'Russian': /russian|тетрадь/i,
+};
+const allWork = [
+  ...projects.map(p => ({ title: p.data.title.split(': ')[0], href: `/projects/${p.id}`, text: `${p.data.title} ${p.data.description} ${p.data.category} ${p.body ?? ''}` })),
+  ...research.map(r => ({ title: r.data.title.split(': ')[0], href: `/research/${r.id}`, text: `${r.data.title} ${r.data.description} ${r.data.category} ${r.body ?? ''}` })),
+];
+const skillHits = Object.fromEntries(
+  skills.map(s => [s, allWork.filter(w => skillPatterns[s]?.test(w.text)).map(({ title, href }) => ({ title, href }))])
+);
+
+const linesZh = [
+  `我在中国长大，在新加坡读书，现在在西北大学学习计算机科学、认知科学和设计。`,
+  `把这一切串起来的，是“人”。我在人机交互研究中探索人们如何思考，也围绕人们真正的需要去做产品。`,
+  `我也写他们的故事！我写过一部电影剧本，我的舞台剧将在2027年4月上演，我也写短篇小说，记录我对这个世界的观察。`,
+];
+
+const lines = [
+  `I grew up in China, went to school in Singapore, and now I study Computer Science, Cognitive Science, and Design at Northwestern.`,
+  `What ties it all together is people. I study how they think in my HCI research, and I build products around what they actually need.`,
+  `And I write their stories! I wrote a screenplay, my stage play opens in April 2027, and I write short stories about the things I notice in the world.`,
+];
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const maxCount = Math.max(...worlds.map(w => w.count), 1);
+---
+
+<Layout title="About">
+  <div class="max-w-6xl mx-auto px-4 md:px-8">
+    <PageHeader index="06" title="About" subtitle="Where I come from, what I care about, and how it all connects." />
+  </div>
+
+  <StorySoFar />
+
+  <!-- ── Character sheet ─────────────────────────────── -->
+  <section class="max-w-6xl mx-auto px-4 md:px-8 mt-24 md:mt-32 mb-8" data-reveal>
+    <h2 class="!m-0 mb-6 font-label text-sm text-muted">// Character sheet</h2>
+    <div class="relative px-box grid md:grid-cols-[1fr_1.3fr]">
+      <button type="button" data-egg="cube" aria-label="A small black cube" title="…" class="absolute bottom-2 right-2 opacity-40 hover:opacity-100 hover:rotate-45 transition-[opacity,transform] duration-500">
+        <Sprite name="cube" scale={2} />
+      </button>
+      <dl class="m-0 p-6 md:p-8 border-b-[3px] md:border-b-0 md:border-r-[3px] border-ink grid gap-5">
+        <div>
+          <dt class="label mb-1">Class</dt>
+          <dd class="m-0 font-pixel text-2xl font-semibold">Storyteller · Researcher · Builder</dd>
+        </div>
+        <div class="p-4 -mx-1 border-[3px] border-ink bg-butter text-[#3e352c] shadow-[3px_3px_0_var(--shadow)]">
+          <dt class="font-label text-[0.68rem] mb-1">★ Main quest</dt>
+          <dd class="m-0">
+            <span class="block font-pixel text-2xl leading-tight">Understand people. Tell their stories.</span>
+            <span class="block mt-1 leading-snug">Every world on this site is a different way into the same question.</span>
+            <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-label text-[0.65rem]">
+              <a href="/writing" class="underline decoration-2 underline-offset-2 hover:text-tomato">I write them ▶</a>
+              <a href="/research" class="underline decoration-2 underline-offset-2 hover:text-tomato">I study them ▶</a>
+              <a href="/projects" class="underline decoration-2 underline-offset-2 hover:text-tomato">I build for them ▶</a>
+            </span>
+          </dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Guild</dt>
+          <dd class="m-0 font-pixel text-2xl font-semibold">Northwestern University</dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Home</dt>
+          <dd class="m-0 text-lg">China <span class="text-muted">·</span> Singapore <span class="text-muted">·</span> Evanston, IL</dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Languages</dt>
+          <dd class="m-0 flex flex-wrap gap-2">
+            <span class="px-chip bg-sky">English</span>
+            <span class="px-chip bg-tomato !text-[#f4ead3] !font-sans !text-sm !py-0">中文 Mandarin</span>
+            <button type="button" data-egg="tetrad" title="Flip a flashcard" class="px-chip bg-card !font-sans !text-sm !py-0 shadow-[2px_2px_0_var(--shadow)] hover:-translate-y-0.5 transition-transform">Русский <span class="font-label text-[0.6rem] text-muted">(learning)</span></button>
+          </dd>
+        </div>
+        <div>
+          <dt class="label mb-1">Majors</dt>
+          <dd class="m-0 text-lg">Computer Science, Cognitive Science, Design</dd>
+        </div>
+        <div>
+          <dt class="label mb-2">Quests completed</dt>
+          <dd class="m-0 grid gap-2">
+            {worlds.slice(0, 3).map(w => (
+              <div class="grid grid-cols-[5.5rem_1fr_2rem] items-center gap-3 font-label text-[0.72rem]">
+                <span>{w.label}</span>
+                <span class="h-4 border-2 border-ink bg-bg-2 relative overflow-hidden">
+                  <span class={`absolute inset-y-0 left-0 ${w.color} [background-image:repeating-linear-gradient(90deg,transparent_0_10px,rgba(62,53,44,.35)_10px_12px)]`} style={`width:${(w.count / maxCount) * 100}%`}></span>
+                </span>
+                <span class="text-right">{pad(w.count)}</span>
+              </div>
+            ))}
+          </dd>
+        </div>
+      </dl>
+      <div class="p-6 md:p-8">
+        <p class="label mb-3">Skills &amp; interests</p>
+        <ul class="list-none p-0 m-0 flex flex-wrap gap-2.5">
+          {skills.map((s, i) => (
+            <li>
+              <button
+                type="button"
+                data-skill={s}
+                data-hits={JSON.stringify(skillHits[s])}
+                data-note={({ Mandarin: 'Fluent. 我会说中文！Spin the globe for more.', Storytelling: 'The thread through everything here. Start with the Writing world, or the story so far at the top.', Screenwriting: 'A feature-length screenplay, Unwritten, and a stage play opening April 2027. See Writing.' } as Record<string, string>)[s]}
+                aria-controls="skill-panel"
+                class={`px-chip ${chipColors[i % chipColors.length]} shadow-[2px_2px_0_var(--shadow)] hover:-translate-y-0.5 active:translate-y-0.5 transition-transform aria-pressed:outline-[3px] aria-pressed:outline-dashed aria-pressed:outline-offset-2 aria-pressed:outline-ink`}
+              >{s}</button>
+            </li>
+          ))}
+        </ul>
+        <div id="skill-panel" class="mt-4 min-h-[3.25rem] px-3 py-2.5 border-[3px] border-dashed border-ink/40 text-sm text-ink-2" aria-live="polite">
+          <span class="font-label text-[0.65rem] text-muted">▲ click a skill to see where I’ve used it</span>
+        </div>
+        <p class="label mt-8 mb-3">Currently</p>
+        <ul class="list-none p-0 m-0 grid gap-2 text-ink-2">
+          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> <span>Writing a stage play, <a class="bio-link" href="/writing/if-theyll-never-hear-you">If They’ll Never Hear You</a>, opening April 2027</span></li>
+          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> <span>Making cozy little desktop apps like <a class="bio-link" href="/projects/half-baked">Half-Baked</a> and <a class="bio-link" href="/projects/bubblist">Bubblist</a>, and <a class="bio-link" href="/projects/demoday">DemoDay</a> to make their launch videos</span></li>
+          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> Researching how people learn with AI</li>
+          <li class="flex gap-3"><span class="text-tomato font-label">▶</span> <span>Learning Russian with <a class="bio-link" href="/projects/tetrad">Тетрадь</a>, a flashcard app I built</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // Skill chips: show where each skill shows up
+  const panel = document.getElementById('skill-panel');
+  const seen = new Set<string>();
+  const escHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  document.querySelectorAll<HTMLButtonElement>('[data-skill]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-skill]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      const skill = btn.dataset.skill ?? '';
+      const hits = JSON.parse(btn.dataset.hits || '[]') as { title: string; href: string }[];
+      if (panel && btn.dataset.note) {
+        panel.innerHTML = `<span class="font-label text-[0.65rem] text-tomato mr-2">${escHtml(skill)} ▶</span> ${escHtml(btn.dataset.note)}`;
+      } else if (panel) {
+        panel.innerHTML = hits.length
+          ? `<span class="font-label text-[0.65rem] text-tomato mr-2">${escHtml(skill)} ▶ used in</span>` +
+            hits.map(h => `<a class="bio-link mr-3" href="${h.href}">${escHtml(h.title)}</a>`).join('')
+          : `<span class="font-label text-[0.65rem] text-tomato mr-2">${escHtml(skill)} ▶</span> Still leveling this one up. Ask me about it!`;
+      }
+      seen.add(skill);
+      if (seen.size >= 4) document.dispatchEvent(new CustomEvent('egg:skills'));
+    });
+  });
+</script>

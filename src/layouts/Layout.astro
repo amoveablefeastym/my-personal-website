@@ -74,7 +74,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
       }
 
       // Keyboard shortcuts: 1–5 jump to sections, 0 goes home
-      const keys: Record<string, string> = { '0': '/', '1': '/projects', '2': '/research', '3': '/writing', '4': '/funsies', '5': '/arcade' };
+      const keys: Record<string, string> = { '0': '/', '1': '/projects', '2': '/research', '3': '/writing', '4': '/funsies', '5': '/arcade', '6': '/about' };
       document.addEventListener('keydown', (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         const t = e.target as HTMLElement;
@@ -114,35 +114,35 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
   /* ── Tokens ───────────────────────────────────────── */
 
   :root {
-    --bg:     #fbf4e6;
-    --bg-2:   #f3e6cc;
-    --card:   #fffaf0;
-    --ink:    #2a2140;
-    --ink-2:  #554a6b;
-    --muted:  #8d829f;
-    --grid:   rgba(42, 33, 64, 0.05);
-    --shadow: #2a2140;
-    --tomato: #e85d3f;
-    --butter: #f5c04a;
-    --sky:    #5aa9e6;
-    --mint:   #5fbf8a;
-    --lilac:  #a58ae8;
+    --bg:     #eee1c4;
+    --bg-2:   #e6d9bd;
+    --card:   #f4ead3;
+    --ink:    #3e352c;
+    --ink-2:  #6b5d4f;
+    --muted:  #937b6a;
+    --grid:   rgba(62,53,44,.06);
+    --shadow: #3e352c;
+    --tomato: #c87e7e;
+    --butter: #e0b06e;
+    --sky:    #9eb5c0;
+    --mint:   #87a985;
+    --lilac:  #b089ab;
     color-scheme: light;
   }
   [data-theme="dark"] {
-    --bg:     #17132b;
-    --bg-2:   #231d40;
-    --card:   #201a3a;
-    --ink:    #f5ecd9;
-    --ink-2:  #cfc5e0;
-    --muted:  #8f86ab;
-    --grid:   rgba(245, 236, 217, 0.035);
-    --shadow: #07050f;
-    --tomato: #ff7a5c;
-    --butter: #ffd166;
-    --sky:    #74c0f5;
-    --mint:   #7fdba6;
-    --lilac:  #bba4ff;
+    --bg:     #26211b;
+    --bg-2:   #302921;
+    --card:   #2e2720;
+    --ink:    #eee1c4;
+    --ink-2:  #d6c7a3;
+    --muted:  #ada387;
+    --grid:   rgba(238,225,196,.035);
+    --shadow: #110e0b;
+    --tomato: #c87e7e;
+    --butter: #e0b06e;
+    --sky:    #9eb5c0;
+    --mint:   #87a985;
+    --lilac:  #b089ab;
     color-scheme: dark;
   }
 
@@ -174,7 +174,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     img { image-rendering: auto; }
   }
 
-  ::selection { background: var(--butter); color: #2a2140; }
+  ::selection { background: var(--butter); color: #3e352c; }
 
   :focus-visible { outline: 3px dashed var(--tomato); outline-offset: 3px; }
 
@@ -215,7 +215,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     box-shadow: 4px 4px 0 var(--shadow);
     transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background 0.1s;
   }
-  .px-btn:hover { background: var(--butter); color: #2a2140; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
+  .px-btn:hover { background: var(--butter); color: #3e352c; transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
   .px-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
 
   .px-chip {
@@ -224,7 +224,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     font-family: var(--font-label);
     font-size: 0.68rem;
     line-height: 1.4;
-    color: #2a2140;
+    color: #3e352c;
     border: 2px solid var(--ink);
   }
 
@@ -274,10 +274,10 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     z-index: 0;
     background: transparent;
     box-shadow:
-      8vw 14vh #ffd166, 22vw 6vh #f5ecd9, 37vw 22vh #f5ecd9, 51vw 9vh #74c0f5,
-      66vw 18vh #f5ecd9, 81vw 7vh #ffd166, 93vw 26vh #f5ecd9, 14vw 41vh #f5ecd9,
-      72vw 44vh #bba4ff, 88vw 61vh #f5ecd9, 5vw 72vh #74c0f5, 46vw 63vh #f5ecd9,
-      29vw 86vh #ffd166, 61vw 91vh #f5ecd9, 96vw 84vh #f5ecd9, 18vw 96vh #bba4ff;
+      8vw 14vh #e0b06e, 22vw 6vh #eee1c4, 37vw 22vh #eee1c4, 51vw 9vh #9eb5c0,
+      66vw 18vh #eee1c4, 81vw 7vh #e0b06e, 93vw 26vh #eee1c4, 14vw 41vh #eee1c4,
+      72vw 44vh #b089ab, 88vw 61vh #eee1c4, 5vw 72vh #9eb5c0, 46vw 63vh #eee1c4,
+      29vw 86vh #e0b06e, 61vw 91vh #eee1c4, 96vw 84vh #eee1c4, 18vw 96vh #b089ab;
     animation: twinkle 3s steps(3) infinite;
   }
   main, nav, footer { position: relative; z-index: 1; }
@@ -304,7 +304,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     display: inline-block;
     padding: 0.1em 0.45em;
     background: var(--butter);
-    color: #2a2140;
+    color: #3e352c;
     border: 3px solid var(--ink);
     box-shadow: 4px 4px 0 var(--shadow);
   }
@@ -319,7 +319,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     background-repeat: no-repeat;
     transition: background-size 0.15s steps(3);
   }
-  .prose a:hover { background-size: 100% 100%; color: #2a2140; }
+  .prose a:hover { background-size: 100% 100%; color: #3e352c; }
   .prose img { border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow); border-radius: 0 !important; }
   .prose hr { border-top: 3px dashed var(--ink); }
 
@@ -344,12 +344,12 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
   .prose [class*="text-gray-700"],
   .prose [class*="text-gray-600"] { color: var(--ink-2) !important; }
   .prose [class*="text-gray-200"] { color: var(--muted) !important; opacity: 0.5; }
-  .prose [class*="text-[#d32f2f]"] { color: var(--tomato) !important; }
+  .prose [class*="text-[#a05e5e]"] { color: var(--tomato) !important; }
   .prose [class*="font-sans"][class*="uppercase"] { font-family: var(--font-label) !important; letter-spacing: 0.02em !important; }
   .prose [class*="font-serif"] { font-family: var(--font-sans) !important; }
 
   /* Outline buttons used inside MDX → pixel buttons */
-  .prose a[class*="border-[#d32f2f]"] {
+  .prose a[class*="border-[#a05e5e]"] {
     color: var(--ink) !important;
     background: var(--card) !important;
     border: 3px solid var(--ink) !important;
@@ -361,9 +361,9 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     background-image: none !important;
     transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background 0.1s !important;
   }
-  .prose a[class*="border-[#d32f2f]"]:hover {
+  .prose a[class*="border-[#a05e5e]"]:hover {
     background: var(--butter) !important;
-    color: #2a2140 !important;
+    color: #3e352c !important;
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0 var(--shadow);
   }
@@ -378,7 +378,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     background-repeat: no-repeat;
     transition: background-size 0.15s steps(3);
   }
-  .bio-link:hover { background-size: 100% 100%; color: #2a2140; }
+  .bio-link:hover { background-size: 100% 100%; color: #3e352c; }
 
   .credit-line a, .project-credit a {
     text-decoration: underline;

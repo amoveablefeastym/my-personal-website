@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Writing',  href: '/writing',  key: '3', color: 'bg-mint' },
   { label: 'Funsies',  href: '/funsies',  key: '4', color: 'bg-butter' },
   { label: 'Arcade',   href: '/arcade',   key: '5', color: 'bg-tomato' },
+  { label: 'About',    href: '/about',    key: '6', color: 'bg-lilac' },
 ];
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -30,17 +31,16 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
           aria-current={isActive(item.href) ? 'page' : undefined}
           class={`group flex items-center gap-2 px-3 py-1.5 border-[3px] font-label text-[0.78rem] transition-[transform,box-shadow] duration-100 ${
             isActive(item.href)
-              ? `${item.color} !text-[#2a2140] border-ink shadow-[3px_3px_0_var(--shadow)]`
+              ? `${item.color} !text-[#3e352c] border-ink shadow-[3px_3px_0_var(--shadow)]`
               : 'border-transparent text-ink-2 hover:border-ink hover:bg-bg-2 hover:shadow-[3px_3px_0_var(--shadow)] hover:-translate-y-0.5'
           }`}
         >
-          <kbd class="text-[0.6rem] px-1 border-2 border-current leading-none py-0.5 opacity-70">{item.key}</kbd>
           {item.label}
         </a>
       ))}
       <span class="w-1"></span>
       <button type="button" data-hud-open aria-label="Open quest log (Q)" title="Quest log · Q" class="flex items-center gap-2 h-10 px-2.5 border-[3px] border-ink bg-card shadow-[3px_3px_0_var(--shadow)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-transform font-label text-[0.68rem]">
-        <span class="px-1 bg-lilac text-[#2a2140] border-2 border-ink leading-none py-0.5">LV <span data-hud-level>1</span></span>
+        <span class="px-1 bg-lilac text-[#3e352c] border-2 border-ink leading-none py-0.5">LV <span data-hud-level>1</span></span>
         <span class="w-12 h-2.5 border-2 border-ink bg-bg-2 relative overflow-hidden"><span data-hud-bar class="absolute inset-y-0 left-0 bg-mint" style="width:0%"></span></span>
         <span class="text-ink">◎ <span data-hud-coins>0</span></span>
       </button>
@@ -49,7 +49,7 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
 
     <!-- Mobile controls -->
     <div class="lg:hidden flex items-center gap-2">
-      <button type="button" data-hud-open aria-label="Open quest log" class="h-10 px-2 border-[3px] border-ink bg-lilac text-[#2a2140] shadow-[3px_3px_0_var(--shadow)] font-label text-[0.68rem]">LV <span data-hud-level>1</span> · ◎ <span data-hud-coins>0</span></button>
+      <button type="button" data-hud-open aria-label="Open quest log" class="h-10 px-2 border-[3px] border-ink bg-lilac text-[#3e352c] shadow-[3px_3px_0_var(--shadow)] font-label text-[0.68rem]">LV <span data-hud-level>1</span> · ◎ <span data-hud-coins>0</span></button>
       <ThemeToggle id="theme-toggle-mobile" />
       <button
         id="mobile-menu-btn"
@@ -71,7 +71,7 @@ const isActive = (href: string) => pathname === href || pathname.startsWith(href
         <a
           href={item.href}
           class={`flex items-center justify-between px-4 py-3 border-[3px] border-ink shadow-[3px_3px_0_var(--shadow)] font-pixel text-xl ${
-            isActive(item.href) ? `${item.color} !text-[#2a2140]` : 'bg-card'
+            isActive(item.href) ? `${item.color} !text-[#3e352c]` : 'bg-card'
           }`}
         >
           {item.label}

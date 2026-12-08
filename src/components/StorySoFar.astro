@@ -116,13 +116,13 @@ const chapters = [
             <div class="mt-5 inline-flex flex-wrap items-stretch border-[3px] border-ink shadow-[3px_3px_0_var(--shadow)]" aria-label={`From ${c.stat.before} to ${c.stat.after} ${c.stat.label}`}>
               <span class="px-4 py-2 bg-bg-2 font-pixel text-2xl md:text-3xl line-through decoration-tomato decoration-2 text-ink-2">{c.stat.before}</span>
               <span class="px-3 grid place-items-center bg-ink text-bg font-label text-sm">▶</span>
-              <span class="px-4 py-2 bg-mint text-[#2a2140] font-pixel text-2xl md:text-3xl">{c.stat.after}</span>
+              <span class="px-4 py-2 bg-mint text-[#3e352c] font-pixel text-2xl md:text-3xl">{c.stat.after}</span>
               <span class="px-3 grid place-items-center bg-card font-label text-[0.62rem] text-ink-2">{c.stat.label} · −97.5%</span>
             </div>
           )}
           <div class="mt-4 flex flex-wrap gap-2">
             {c.links.map(l => (
-              <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} class="px-chip bg-card hover:bg-butter !text-ink hover:!text-[#2a2140] shadow-[2px_2px_0_var(--shadow)] transition-colors">{l.label} ▶</a>
+              <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined} class="px-chip bg-card hover:bg-butter !text-ink hover:!text-[#3e352c] shadow-[2px_2px_0_var(--shadow)] transition-colors">{l.label} ▶</a>
             ))}
           </div>
         </article>
