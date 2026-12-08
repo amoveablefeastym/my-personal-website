@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Illustration from '../components/Illustration.astro';
 import Sprite from '../components/Sprite.astro';
 import Globe from '../components/Globe.astro';
 import { getCollection } from 'astro:content';
@@ -85,17 +86,16 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
       <!-- Portrait -->
       <div class="md:col-span-5 relative anim-pop">
         <button type="button" data-egg="bubble" title="A floating bubble…" aria-label="A floating bubble. Click to pop it." class="absolute -top-7 -right-2 md:-right-6 z-10 anim-drift">
-          <Sprite name="bubble" scale={4} />
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" style="filter:url(#wobble)"><circle cx="23" cy="23" r="19" fill="rgba(188,220,234,.55)" stroke="#3a3346" stroke-width="1.6" /><path d="M13 17c2-4 6-6 10-6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" /></svg>
         </button>
-        <span class="absolute -top-4 -left-3 z-10 anim-bob"><Sprite name="star" scale={4} /></span>
-        <button type="button" data-egg="globe" title="A tiny spinning world…" aria-label="A spinning globe. Click to spin it." class="absolute -bottom-12 left-2 md:-left-2 z-10 hover:scale-110 transition-transform">
-          <Globe scale={5} />
+                <button type="button" data-egg="globe" title="A tiny spinning world…" aria-label="A spinning globe. Click to spin it." class="absolute -bottom-12 left-2 md:-left-2 z-10 hover:scale-110 transition-transform">
+          <Illustration name="globe" size={78} />
         </button>
 
         <figure data-egg="poke" role="button" tabindex="0" aria-label="Portrait of Yimin. Click to poke." class="group relative px-box p-3 m-0 max-w-[360px] mx-auto md:mx-0 rotate-[-1.5deg] hover:rotate-0 transition-transform duration-200 select-none">
           <span data-poke-bubble class="hidden absolute z-20 -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1.5 bg-card border-[3px] border-ink shadow-[3px_3px_0_var(--shadow)] font-pixel text-base after:content-[''] after:absolute after:left-1/2 after:-bottom-[9px] after:w-3 after:h-3 after:bg-card after:border-r-[3px] after:border-b-[3px] after:border-ink after:rotate-45 after:-translate-x-1/2"></span>
           <div class="relative aspect-square border-[3px] border-ink overflow-hidden bg-bg-2">
-            <img src="/images/pixel/me-48.png" alt="Pixel-art portrait of Yimin" class="pixelated absolute inset-0 w-full h-full transition-opacity duration-300 group-hover:opacity-0" />
+            <img src="/images/pixel/me-real.jpg" alt="Portrait of Yimin" class="photo-wash absolute inset-0 w-full h-full object-cover" />
             <img src="/images/pixel/me-real.jpg" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           </div>
           <figcaption class="mt-3 flex items-center justify-between font-label text-[0.72rem]">
@@ -108,19 +108,31 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
 
       <!-- Intro -->
       <div class="md:col-span-7">
-        <p class="label mb-4 anim-pop delay-1">
-          <span class="inline-block w-2.5 h-2.5 bg-mint border-2 border-ink align-middle mr-2 anim-blink"></span>
-          Now playing · Storyteller · Researcher · Builder
-        </p>
-        <h1 class="!m-0 font-pixel font-bold text-[clamp(3.2rem,9vw,6.5rem)] leading-[0.95] tracking-tight anim-pop delay-2">
-          <span data-hi-en>Hi, I'm</span><span data-hi-zh hidden class="font-sans font-bold">你好，我是</span> <span class="relative inline-block text-tomato">Yimin<span class="absolute left-0 right-0 -bottom-1 h-2 bg-butter -z-10"></span></span>!
+        <h1 class="!m-0 font-pixel text-[clamp(3rem,7vw,5.6rem)] leading-[0.95] tracking-tight anim-pop delay-2">
+          <span data-hi-en>Hi, I'm</span><span data-hi-zh hidden class="font-sans font-bold">你好，我是</span> <span class="relative inline-block text-tomato italic">Yimin<span class="absolute left-0 right-0 -bottom-1 h-2 bg-butter -z-10"></span></span>!
         </h1>
-        <p class="mt-5 mb-0 text-xl md:text-2xl text-ink-2 max-w-xl anim-pop delay-3">
+        <p class="mt-4 mb-0 text-lg md:text-xl text-ink-2 max-w-xl anim-pop delay-3">
           I’m curious about the beauty, complexity, and chaos of being <span class="text-ink font-semibold">human</span>. I study people, build for them, and write their stories.
         </p>
 
+
+        <!-- At a glance -->
+        <ul class="facts list-none p-0 m-0 mt-7 grid gap-3.5 anim-pop delay-3" aria-label="At a glance">
+          <li><span class="fact-tag bg-sky">Studying</span><span><strong>Computer Science</strong> at <strong>Northwestern University</strong>, with Cognitive Science and Design</span></li>
+          <li><span class="fact-tag bg-butter">Interned</span><span><strong>Software Engineer Intern</strong> at <a class="bio-link" href="https://www.tavernresearch.com" target="_blank" rel="noopener noreferrer">Tavern Research</a>, summer 2026</span></li>
+          <li><span class="fact-tag bg-mint">Researching</span><span>HCI at <a class="bio-link" href="/research/experiential-computing">Delta Lab</a> with <strong>Haoqi Zhang</strong>, and the <a class="bio-link" href="/research/databites">Creative Interfaces Lab</a> with <strong>Duri Long</strong></span></li>
+          <li><span class="fact-tag bg-lilac">Writing</span><span><strong>Playwright.</strong> My stage play <a class="bio-link" href="/writing/if-theyll-never-hear-you"><em>If They’ll Never Hear You</em></a> opens April 2027</span></li>
+        </ul>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="px-btn px-btn-primary" href="/about">▶ About me</a>
+          <a class="px-btn" href="https://github.com/amoveablefeastym" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="px-btn" href="https://www.linkedin.com/in/yimin-huang-nu" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="px-btn" href="mailto:h1683618346@gmail.com">Email</a>
+        </div>
+
         <!-- RPG dialogue box -->
-        <div class="dialog relative mt-10 px-box p-5 pt-7 md:p-6 md:pt-8 anim-pop delay-4" data-dialog role="region" aria-label="About Yimin" tabindex="0">
+        <div class="dialog relative mt-12 px-box p-5 pt-7 md:p-6 md:pt-8 anim-pop delay-4" data-dialog role="region" aria-label="About Yimin" tabindex="0">
           <span class="absolute -top-4 left-4 px-3 py-0.5 bg-tomato text-[#f4ead3] border-[3px] border-ink font-label text-[0.75rem]">YIMIN</span>
           <div class="min-h-[7.5rem] md:min-h-[6rem] text-lg md:text-[1.2rem] leading-relaxed text-ink">
             {lines.map((line, i) => (
@@ -141,12 +153,6 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
           </div>
         </div>
 
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="px-btn !bg-tomato !text-[#f4ead3] hover:!bg-butter hover:!text-[#3e352c]" href="/about">▶ About me</a>
-          <a class="px-btn" href="https://github.com/amoveablefeastym" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="px-btn" href="https://www.linkedin.com/in/yimin-huang-nu" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="px-btn" href="mailto:h1683618346@gmail.com">Email</a>
-        </div>
       </div>
     </div>
   </section>
@@ -154,14 +160,14 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
   <!-- ── Choose a world ──────────────────────────────── -->
   <section class="max-w-6xl mx-auto px-4 md:px-8 mt-24 md:mt-32">
     <div class="flex items-end justify-between mb-6" data-reveal>
-      <h2 class="!m-0 font-label text-sm text-muted">// Choose a world</h2>
+      <h2 class="!m-0 font-pixel text-4xl md:text-5xl">Choose a <em class="text-tomato">world</em></h2>
       <span class="hidden md:inline label">press 1–4</span>
     </div>
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
       {worlds.map((w, i) => (
         <a href={w.href} data-reveal style={`transition-delay:${i * 70}ms`} class="group px-box px-hover flex flex-col">
           <div class={`${w.color} border-b-[3px] border-ink grid place-items-center h-36 md:h-44 relative`}>
-            <span class="group-bob">{w.sprite === 'globe' ? <Globe scale={5} /> : <Sprite name={w.sprite} scale={5} />}</span>
+            <span class="group-bob"><Illustration name={w.sprite} size={124} /></span>
             <kbd class="absolute top-2 left-2 font-label text-[0.65rem] px-1.5 bg-card text-ink border-2 border-ink">{w.key}</kbd>
             <span class="absolute top-2 right-2 font-label text-[0.65rem] text-[#3e352c]">×{pad(w.count)}</span>
           </div>
@@ -178,6 +184,10 @@ const maxCount = Math.max(...worlds.map(w => w.count), 1);
 </Layout>
 
 <style>
+  .facts li { display: grid; grid-template-columns: 7.2rem 1fr; gap: .9rem; align-items: baseline; font-size: 1.05rem; line-height: 1.45; color: var(--ink-2); }
+  .facts strong { color: var(--ink); font-weight: 700; }
+  .fact-tag { justify-self: start; font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #3a3346; padding: .15rem .6rem; border-radius: 3px 8px 4px 9px; }
+  @media (max-width: 480px) { .facts li { grid-template-columns: 1fr; gap: .25rem; } }
   /* Without JS every line shows; with JS, one at a time */
   :global(.js) .dialog [data-line]:not(.active) { display: none; }
   :global(.js) .dialog [data-line] { margin-bottom: 0 !important; }

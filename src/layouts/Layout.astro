@@ -35,7 +35,7 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Nunito:wght@600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -45,6 +45,34 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
   <body>
     <!-- Night-mode stars -->
     <div class="pixel-stars" aria-hidden="true"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <!-- slightly shaky pen line -->
+      <filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="2.2" /></filter>
+      <!-- watercolour wash with a torn, ragged edge -->
+      <filter id="ragged" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="14" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="w" />
+        <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.25" result="mottle" />
+        <feComposite in="d" in2="mottle" operator="in" />
+      </filter>
+      <!-- photo to ink-and-wash drawing -->
+      <filter id="inkwash" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="1.2" result="soft" />
+        <feColorMatrix in="soft" type="saturate" values="0.55" result="desat" />
+        <feComponentTransfer in="desat" result="wash">
+          <feFuncR type="discrete" tableValues="0.4 0.62 0.82 0.94 1" />
+          <feFuncG type="discrete" tableValues="0.33 0.54 0.74 0.89 0.97" />
+          <feFuncB type="discrete" tableValues="0.3 0.45 0.62 0.8 0.92" />
+        </feComponentTransfer>
+        <feColorMatrix in="soft" type="luminanceToAlpha" result="lum" />
+        <feConvolveMatrix in="soft" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" result="edge" />
+        <feColorMatrix in="edge" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.26  6 6 6 0 -0.55" result="ink" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="5" result="n" />
+        <feDisplacementMap in="wash" in2="n" scale="6" result="washd" />
+        <feMerge><feMergeNode in="washd" /><feMergeNode in="ink" /></feMerge>
+      </filter>
+    </svg>
 
     <Nav />
 
@@ -94,10 +122,10 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
   @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
   @theme {
-    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-    --font-pixel: "Pixelify Sans", ui-monospace, monospace;
-    --font-label: "Silkscreen", "Pixelify Sans", ui-monospace, monospace;
-    --font-mono: "Silkscreen", "Pixelify Sans", ui-monospace, monospace;
+    --font-sans: "Libre Caslon Text", Georgia, serif;
+    --font-pixel: "Libre Caslon Display", Georgia, serif;
+    --font-label: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Nunito", ui-sans-serif, system-ui, sans-serif;
 
     --color-bg: var(--bg);
     --color-bg-2: var(--bg-2);
@@ -386,4 +414,77 @@ const { title, description = 'Yimin Huang — storyteller, HCI researcher, and b
     text-underline-offset: 3px;
   }
   .project-credit { font-size: 0.8rem; color: var(--muted); margin-bottom: 2.5rem; }
+
+  /* ═══ Ink & wash layer ═══════════════════════════════ */
+  :root {
+    --bg: #fbf8f1; --bg-2: #ece7dc; --card: #fbf8f1;
+    --ink: #3a3346; --ink-2: #5d566a; --muted: #948d9c;
+    --grid: transparent; --shadow: transparent;
+    --tomato: #2fb3bd; --butter: #f0c64a; --sky: #bcdcea; --mint: #b9c98f; --lilac: #e9d2c0;
+    --wash: #e3ded2;
+  }
+  [data-theme="dark"] {
+    --bg: #262331; --bg-2: #302c3d; --card: #262331;
+    --ink: #f3eee4; --ink-2: #d2ccc0; --muted: #9b95a6;
+    --grid: transparent; --shadow: transparent;
+    --tomato: #5fd0d8; --butter: #e6bd4a; --sky: #4b6f80; --mint: #6d7d4e; --lilac: #6e5a52;
+    --wash: #34303f;
+  }
+  body { cursor: auto; background-image: none; transition: background-color .5s ease, color .5s ease; font-size: 1.04rem; }
+  h1, h2, h3, h4, .font-pixel { font-family: "Libre Caslon Display", Georgia, serif; font-weight: 400 !important; letter-spacing: -0.005em; }
+  .label, .font-label { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; }
+  body { font-size: 1.06rem; line-height: 1.7; }
+  .label { font-size: .74rem; }
+
+  /* boxes become washes of colour with torn edges, plus a faint pen line */
+  .px-box, .px-btn, .px-chip { border-color: transparent !important; box-shadow: none !important; background: transparent !important; border-radius: 0; }
+  .px-box:not(.absolute):not(.fixed):not(.sticky), .px-btn, .px-chip:not(.absolute) { position: relative; isolation: isolate; }
+  .px-box::before, .px-btn::before, .px-chip::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wash); filter: url(#ragged); pointer-events: none;
+  }
+  .px-box::after {
+    content: ""; position: absolute; inset: 6px -4px -3px 5px; border: 1.6px solid var(--ink); filter: url(#wobble);
+    pointer-events: none; opacity: .75; border-radius: 3px 6px 4px 7px;
+  }
+  .px-box { overflow: visible !important; }
+  .px-btn { font-family: "Libre Caslon Text", Georgia, serif; font-weight: 400; font-style: italic; font-size: 1.02rem; padding: .6rem 1.3rem; letter-spacing: .02em; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .px-btn::before { background: var(--sky); }
+  .px-btn[class*="bg-tomato"]::before { background: var(--tomato); }
+  .px-btn[class*="bg-tomato"] { color: #fff !important; background: transparent !important; }
+  .px-btn:hover { transform: translateY(-2px) rotate(-1.2deg); }
+  .px-btn:hover::before { background: var(--butter); }
+  .px-chip { font-weight: 700; font-size: .72rem; padding: .2rem .7rem; }
+  .px-chip::before { background: currentColor; opacity: 0; }
+  .px-chip[class*="bg-"]::before { opacity: 1; background: inherit; }
+  .px-hover { transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+  .px-hover:hover { transform: translateY(-4px) rotate(-.5deg); }
+
+  /* coloured panels inside boxes become washes too */
+  .px-box > [class*="bg-sky"], .px-box > [class*="bg-lilac"], .px-box > [class*="bg-mint"], .px-box > [class*="bg-butter"], .px-box > [class*="bg-tomato"] { background: transparent !important; position: relative; isolation: isolate; }
+  .px-box > [class*="bg-sky"]::before, .px-box > [class*="bg-lilac"]::before, .px-box > [class*="bg-mint"]::before, .px-box > [class*="bg-butter"]::before, .px-box > [class*="bg-tomato"]::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; filter: url(#ragged);
+  }
+  .px-box > [class*="bg-sky"]::before { background: var(--sky); } .px-box > [class*="bg-lilac"]::before { background: var(--lilac); }
+  .px-box > [class*="bg-mint"]::before { background: var(--mint); } .px-box > [class*="bg-butter"]::before { background: var(--butter); }
+  .px-box > [class*="bg-tomato"]::before { background: var(--tomato); }
+
+  /* chunky pixel borders/shadows become thin pen lines */
+  [class*="border-[3px]"]:not(.px-box):not(.px-btn) { border-width: 1.5px !important; }
+  [class*="border-b-[3px]"] { border-bottom-width: 0 !important; } [class*="border-t-[3px]"] { border-top-width: 0 !important; }
+  [class*="border-r-[3px]"] { border-right-width: 0 !important; } [class*="border-l-[3px]"] { border-left-width: 0 !important; }
+  nav[class*="border-b"], header[class*="border-b"] { border-bottom-width: 1.5px !important; }
+  [class~="border-2"] { border-width: 1.5px !important; }
+  [class*="var(--shadow)]"] { box-shadow: none !important; }
+
+  .photo-wash { filter: saturate(.72) sepia(.14) contrast(.94) brightness(1.04); }
+  .px-btn-primary { color: #fff !important; }
+  .px-btn-primary::before { background: var(--tomato) !important; }
+  .px-btn-primary:hover { color: var(--ink) !important; }
+  .anim-bob   { animation: bob 3.4s ease-in-out infinite; }
+  .group:hover .group-bob { animation: bob 1.8s ease-in-out infinite; }
+  .anim-blink { animation: blink 1.6s ease-in-out infinite; }
+  .anim-drift { animation: drift 12s ease-in-out infinite; }
+  .anim-pop   { animation: popIn .9s cubic-bezier(.2,.8,.2,1) both; }
+  ::selection { background: var(--butter); color: #3a3346; }
+  :focus-visible { outline: 1.5px dashed var(--ink); outline-offset: 4px; }
 </style>
